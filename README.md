@@ -5,6 +5,12 @@
 </div>
 
 <p align="center">
+  <a href="https://hariharan1882.github.io">
+    <img src="./assets/btn-live-site.svg" width="100%" alt="Open Full Interactive Black & Red Profile Website" />
+  </a>
+</p>
+
+<p align="center">
   <a href="#03--featured-projects"><img src="./assets/btn-projects.svg" width="23.5%" alt="Featured Projects" /></a>
   <a href="https://github.com/Hariharan1882?tab=repositories"><img src="./assets/btn-repos.svg" width="23.5%" alt="All Repositories" /></a>
   <a href="#04--live-github-dashboard"><img src="./assets/btn-dashboard.svg" width="23.5%" alt="Live Dashboard" /></a>
