@@ -96,7 +96,7 @@
   <summary><b>⚙️ How this profile stays animated &amp; auto-updated</b></summary>
   <br />
   <ul>
-    <li><b>Zero flaky third-party image widgets:</b> Every visual card, chart, divider, and animation is a self-hosted pure SVG inside <code>assets/</code> with cohesive Obsidian Aurora color grading.</li>
+    <li><b>Zero flaky third-party image widgets:</b> Every visual card, chart, divider, and animation is a self-hosted pure SVG inside <code>assets/</code> with cohesive Obsidian Crimson color grading.</li>
     <li><b>GitHub-safe 60fps animations:</b> Built with native CSS <code>@keyframes</code> and SMIL motion (<code>&lt;animate&gt;</code>, <code>&lt;animateMotion&gt;</code>) so GitHub renders them smoothly right inside your profile page.</li>
     <li><b>Daily live refresh:</b> A scheduled GitHub Actions workflow (<code>.github/workflows/update-stats.yml</code>) runs <code>scripts/generate_dashboard.py</code> every day at 00:30 UTC to pull live GraphQL stats, language breakdown, monthly pulse bars, and the 52-week contribution snake.</li>
   </ul>

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 48" width="270" height="48" role="img" aria-label="Connect on GitHub">
   <defs>
     <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#221229"/>
-      <stop offset="100%" stop-color="#0b1024"/>
+      <stop offset="0%" stop-color="#22080e"/>
+      <stop offset="100%" stop-color="#0d0608"/>
     </linearGradient>
     <linearGradient id="b" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ec4899"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
+      <stop offset="0%" stop-color="#ff1e42"/>
+      <stop offset="100%" stop-color="#ea580c"/>
     </linearGradient>
     <clipPath id="c"><rect x="1" y="1" width="268" height="46" rx="12"/></clipPath>
   </defs>
@@ -16,12 +16,12 @@
   </style>
   <g clip-path="url(#c)">
     <rect x="0" y="0" width="270" height="48" fill="url(#g)"/>
-    <rect class="sh" x="0" y="0" width="60" height="48" fill="#ec4899" fill-opacity="0.16"/>
+    <rect class="sh" x="0" y="0" width="60" height="48" fill="#ff1e42" fill-opacity="0.16"/>
   </g>
   <rect x="1" y="1" width="268" height="46" rx="12" fill="none" stroke="url(#b)" stroke-width="1.3" stroke-opacity="0.72"/>
-  <circle cx="28" cy="24" r="10" fill="#ec4899" fill-opacity="0.18"/>
-  <circle cx="28" cy="24" r="4" fill="none" stroke="#f9a8d4" stroke-width="1.7"/>
-  <circle cx="28" cy="24" r="1.5" fill="#fbbf24"/>
-  <text x="49" y="29" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700" letter-spacing="0.4" fill="#fdf2f8">Follow &amp; Connect</text>
-  <text x="234" y="29" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#f472b6">↗</text>
+  <circle cx="28" cy="24" r="10" fill="#ff1e42" fill-opacity="0.18"/>
+  <circle cx="28" cy="24" r="4" fill="none" stroke="#fda4af" stroke-width="1.7"/>
+  <circle cx="28" cy="24" r="1.5" fill="#f97316"/>
+  <text x="49" y="29" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700" letter-spacing="0.4" fill="#fff1f2">Follow &amp; Connect</text>
+  <text x="234" y="29" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#ff4d6d">↗</text>
 </svg>

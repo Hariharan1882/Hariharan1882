@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate animated Obsidian Aurora GitHub dashboard & contribution snake SVGs.
+"""Generate animated Obsidian Crimson GitHub dashboard & contribution snake SVGs.
 
 Uses only the Python standard library so it runs anywhere (including GitHub Actions)
 with zero pip installs required.
@@ -96,7 +96,7 @@ def format_member_since(iso_date: str) -> str:
 def aggregate_languages(repos: list[dict]) -> list[tuple[str, int, str]]:
     totals: dict[str, int] = {}
     colors: dict[str, str] = {}
-    fallback_palette = ["#22d3ee", "#a855f7", "#ec4899", "#10b981", "#f59e0b"]
+    fallback_palette = ["#ff1e42", "#dc2626", "#ff1e42", "#ef4444", "#ea580c"]
     for repo in repos:
         if repo.get("isFork"):
             continue
@@ -157,12 +157,12 @@ def build_stats_svg(data: dict) -> str:
     total_bytes = sum(s for _, s, _ in langs) or 1
     top_langs = langs[:5]
     lang_palette_override = {
-        "JavaScript": "#facc15",
-        "TypeScript": "#38bdf8",
-        "CSS": "#a855f7",
-        "HTML": "#fb7185",
-        "Python": "#22d3ee",
-        "Java": "#f59e0b",
+        "JavaScript": "#ff1e42",
+        "TypeScript": "#ff4d6d",
+        "CSS": "#b91c1c",
+        "HTML": "#e5e7eb",
+        "Python": "#dc2626",
+        "Java": "#991b1b",
     }
 
     # Donut ring segments (r = 46, C = 289.03)
@@ -196,7 +196,7 @@ def build_stats_svg(data: dict) -> str:
             f'<circle cx="6" cy="0" r="4.5" fill="{html.escape(c)}"/>'
             f'<text x="18" y="4" class="sans" font-size="13.5" font-weight="600" fill="#e2e8f0">{html.escape(name)}</text>'
             f'<text x="332" y="4" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="{html.escape(c)}">{pct:.1f}%</text>'
-            f'<rect x="18" y="12" width="314" height="6" rx="3" fill="#1e293b"/>'
+            f'<rect x="18" y="12" width="314" height="6" rx="3" fill="#2c1318"/>'
             f'<rect x="18" y="12" width="{fill_w * 314 / bar_max:.1f}" height="6" rx="3" fill="{html.escape(c)}">'
             f'<animate attributeName="opacity" values="0.85;1;0.85" dur="{2.8 + idx * 0.3:.1f}s" repeatCount="indefinite"/>'
             f'</rect></g>'
@@ -214,41 +214,41 @@ def build_stats_svg(data: dict) -> str:
     for idx, (label, val) in enumerate(monthly):
         x = chart_x + idx * (bar_w + gap)
         h = max(8.0, (val / max_m) * chart_h) if val > 0 else 6.0
-        fill = "url(#bar-peak)" if val == max_m and val > 0 else ("url(#bar-active)" if val > 0 else "#1e293b")
+        fill = "url(#bar-peak)" if val == max_m and val > 0 else ("url(#bar-active)" if val > 0 else "#2c1318")
         glow_attr = ' filter="url(#gf)"' if val > 0 else ""
         bars_svg.append(
             f'<g>'
             f'<rect x="{x}" y="{chart_y - h:.1f}" width="{bar_w}" height="{h:.1f}" rx="6" fill="{fill}"{glow_attr}>'
             f'<animate attributeName="opacity" values="0.84;1;0.84" dur="{2.4 + (idx % 4) * 0.35:.2f}s" repeatCount="indefinite"/>'
             f'</rect>'
-            + (f'<text x="{x + bar_w/2:.1f}" y="{chart_y - h - 8:.1f}" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#a5f3fc">{val}</text>' if val > 0 else "")
-            + f'<text x="{x + bar_w/2:.1f}" y="{chart_y + 19}" text-anchor="middle" class="mono" font-size="10.5" fill="#64748b">{html.escape(label)}</text>'
+            + (f'<text x="{x + bar_w/2:.1f}" y="{chart_y - h - 8:.1f}" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#fecdd3">{val}</text>' if val > 0 else "")
+            + f'<text x="{x + bar_w/2:.1f}" y="{chart_y + 19}" text-anchor="middle" class="mono" font-size="10.5" fill="#9f7279">{html.escape(label)}</text>'
             f'</g>'
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 384" width="1200" height="384" role="img" aria-label="Live GitHub Analytics Dashboard">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070c1a"/>
-      <stop offset="50%" stop-color="#0c1328"/>
-      <stop offset="100%" stop-color="#080d1d"/>
+      <stop offset="0%" stop-color="#070406"/>
+      <stop offset="50%" stop-color="#13070a"/>
+      <stop offset="100%" stop-color="#090406"/>
     </linearGradient>
     <linearGradient id="tile" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#111a33"/>
-      <stop offset="100%" stop-color="#0b1224"/>
+      <stop offset="0%" stop-color="#1a0b0f"/>
+      <stop offset="100%" stop-color="#0e0609"/>
     </linearGradient>
     <linearGradient id="border-g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#ec4899" stop-opacity="0.55"/>
+      <stop offset="0%" stop-color="#ff1e42" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#e11d48" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ff1e42" stop-opacity="0.55"/>
     </linearGradient>
     <linearGradient id="bar-active" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#0284c7"/>
-      <stop offset="100%" stop-color="#22d3ee"/>
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#ff1e42"/>
     </linearGradient>
     <linearGradient id="bar-peak" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#818cf8"/>
-      <stop offset="100%" stop-color="#f472b6"/>
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#ff4d6d"/>
     </linearGradient>
     <filter id="gf" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="2.4" result="b"/>
@@ -265,64 +265,64 @@ def build_stats_svg(data: dict) -> str:
   <rect x="1" y="1" width="1198" height="382" rx="20" fill="url(#bg)" stroke="url(#border-g)" stroke-width="1.3"/>
 
   <!-- Header Bar -->
-  <text x="28" y="39" class="mono" font-size="13" font-weight="700" letter-spacing="1.8" fill="#67e8f9">LIVE GITHUB ANALYTICS DASHBOARD</text>
-  <text x="342" y="39" class="mono" font-size="11.5" fill="#64748b">•  UPDATED {html.escape(updated_label.upper())}</text>
-  <rect x="952" y="21" width="220" height="26" rx="13" fill="#064e3b" fill-opacity="0.34" stroke="#10b981" stroke-opacity="0.5"/>
-  <circle class="lp" cx="968" cy="34" r="3.6" fill="#34d399" filter="url(#gf)"/>
-  <text x="980" y="38" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#6ee7b7">AUTO-UPDATED DAILY</text>
+  <text x="28" y="39" class="mono" font-size="13" font-weight="700" letter-spacing="1.8" fill="#ff3b5c">LIVE GITHUB ANALYTICS DASHBOARD</text>
+  <text x="342" y="39" class="mono" font-size="11.5" fill="#9f7279">•  UPDATED {html.escape(updated_label.upper())}</text>
+  <rect x="952" y="21" width="220" height="26" rx="13" fill="#3b0a12" fill-opacity="0.34" stroke="#ef4444" stroke-opacity="0.5"/>
+  <circle class="lp" cx="968" cy="34" r="3.6" fill="#ff4d6d" filter="url(#gf)"/>
+  <text x="980" y="38" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#fda4af">AUTO-UPDATED DAILY</text>
 
   <!-- KPI Row (4 tiles) -->
   <g transform="translate(28, 62)">
     <!-- Tile 1 -->
-    <rect x="0" y="0" width="272" height="84" rx="14" fill="url(#tile)" stroke="#22d3ee" stroke-opacity="0.34"/>
-    <rect x="18" y="0" width="76" height="3" rx="1.5" fill="#22d3ee"/>
-    <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#94a3b8">PUBLIC REPOS</text>
-    <text x="18" y="64" class="sans" font-size="34" font-weight="800" fill="#f0f9ff">{public_repos}</text>
-    <text x="254" y="63" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#67e8f9">★ {stars}  •  ⑂ {forks}</text>
+    <rect x="0" y="0" width="272" height="84" rx="14" fill="url(#tile)" stroke="#ff1e42" stroke-opacity="0.34"/>
+    <rect x="18" y="0" width="76" height="3" rx="1.5" fill="#ff1e42"/>
+    <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#bda3a7">PUBLIC REPOS</text>
+    <text x="18" y="64" class="sans" font-size="34" font-weight="800" fill="#ffffff">{public_repos}</text>
+    <text x="254" y="63" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#ff3b5c">★ {stars}  •  ⑂ {forks}</text>
 
     <!-- Tile 2 -->
     <g transform="translate(290, 0)">
-      <rect x="0" y="0" width="272" height="84" rx="14" fill="url(#tile)" stroke="#a855f7" stroke-opacity="0.34"/>
-      <rect x="18" y="0" width="76" height="3" rx="1.5" fill="#a855f7"/>
-      <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#94a3b8">CONTRIBUTIONS (1Y)</text>
-      <text x="18" y="64" class="sans" font-size="34" font-weight="800" fill="#faf5ff">{total_contribs}</text>
-      <text x="254" y="63" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#d8b4fe">Active Grid</text>
+      <rect x="0" y="0" width="272" height="84" rx="14" fill="url(#tile)" stroke="#dc2626" stroke-opacity="0.34"/>
+      <rect x="18" y="0" width="76" height="3" rx="1.5" fill="#dc2626"/>
+      <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#bda3a7">CONTRIBUTIONS (1Y)</text>
+      <text x="18" y="64" class="sans" font-size="34" font-weight="800" fill="#fff1f2">{total_contribs}</text>
+      <text x="254" y="63" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#fecdd3">Active Grid</text>
     </g>
 
     <!-- Tile 3 -->
     <g transform="translate(580, 0)">
-      <rect x="0" y="0" width="272" height="84" rx="14" fill="url(#tile)" stroke="#10b981" stroke-opacity="0.34"/>
-      <rect x="18" y="0" width="76" height="3" rx="1.5" fill="#10b981"/>
-      <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#94a3b8">COMMITS / PRs / ISSUES</text>
-      <text x="18" y="64" class="sans" font-size="34" font-weight="800" fill="#ecfdf5">{commits} <tspan font-size="20" fill="#64748b">/</tspan> {prs} <tspan font-size="20" fill="#64748b">/</tspan> {issues}</text>
+      <rect x="0" y="0" width="272" height="84" rx="14" fill="url(#tile)" stroke="#ef4444" stroke-opacity="0.34"/>
+      <rect x="18" y="0" width="76" height="3" rx="1.5" fill="#ef4444"/>
+      <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#bda3a7">COMMITS / PRs / ISSUES</text>
+      <text x="18" y="64" class="sans" font-size="34" font-weight="800" fill="#fff1f2">{commits} <tspan font-size="20" fill="#9f7279">/</tspan> {prs} <tspan font-size="20" fill="#9f7279">/</tspan> {issues}</text>
     </g>
 
     <!-- Tile 4 -->
     <g transform="translate(870, 0)">
-      <rect x="0" y="0" width="272" height="84" rx="14" fill="url(#tile)" stroke="#f472b6" stroke-opacity="0.34"/>
-      <rect x="18" y="0" width="76" height="3" rx="1.5" fill="#f472b6"/>
-      <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#94a3b8">MEMBER SINCE</text>
-      <text x="18" y="64" class="sans" font-size="30" font-weight="800" fill="#fdf2f8">{html.escape(member_since)}</text>
-      <text x="254" y="63" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#f9a8d4">{followers} followers</text>
+      <rect x="0" y="0" width="272" height="84" rx="14" fill="url(#tile)" stroke="#ff4d6d" stroke-opacity="0.34"/>
+      <rect x="18" y="0" width="76" height="3" rx="1.5" fill="#ff4d6d"/>
+      <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#bda3a7">MEMBER SINCE</text>
+      <text x="18" y="64" class="sans" font-size="30" font-weight="800" fill="#fff1f2">{html.escape(member_since)}</text>
+      <text x="254" y="63" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#fda4af">{followers} followers</text>
     </g>
   </g>
 
   <!-- Bottom Left: Language Distribution -->
-  <rect x="28" y="164" width="560" height="196" rx="16" fill="url(#tile)" stroke="#334155" stroke-opacity="0.6"/>
-  <text x="50" y="194" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#94a3b8">LANGUAGE DISTRIBUTION</text>
-  <line x1="50" y1="206" x2="564" y2="206" stroke="#1e293b" stroke-width="1"/>
-  <circle cx="106" cy="276" r="{radius}" fill="none" stroke="#1e293b" stroke-width="13"/>
+  <rect x="28" y="164" width="560" height="196" rx="16" fill="url(#tile)" stroke="#471c25" stroke-opacity="0.6"/>
+  <text x="50" y="194" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#bda3a7">LANGUAGE DISTRIBUTION</text>
+  <line x1="50" y1="206" x2="564" y2="206" stroke="#2c1318" stroke-width="1"/>
+  <circle cx="106" cy="276" r="{radius}" fill="none" stroke="#2c1318" stroke-width="13"/>
   {''.join(donut_svg)}
   <text x="106" y="274" text-anchor="middle" class="sans" font-size="19" font-weight="800" fill="#f8fafc">{len(langs)}</text>
-  <text x="106" y="290" text-anchor="middle" class="mono" font-size="9.5" fill="#94a3b8">LANGS</text>
+  <text x="106" y="290" text-anchor="middle" class="mono" font-size="9.5" fill="#bda3a7">LANGS</text>
   {''.join(lang_bars_svg)}
 
   <!-- Bottom Right: Monthly Activity Pulse -->
-  <rect x="612" y="164" width="560" height="196" rx="16" fill="url(#tile)" stroke="#334155" stroke-opacity="0.6"/>
-  <text x="636" y="194" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#94a3b8">MONTHLY CONTRIBUTION PULSE</text>
-  <text x="1148" y="194" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#67e8f9">LAST 12 MONTHS</text>
-  <line x1="636" y1="206" x2="1148" y2="206" stroke="#1e293b" stroke-width="1"/>
-  <line x1="636" y1="316" x2="1148" y2="316" stroke="#334155" stroke-opacity="0.6" stroke-width="1"/>
+  <rect x="612" y="164" width="560" height="196" rx="16" fill="url(#tile)" stroke="#471c25" stroke-opacity="0.6"/>
+  <text x="636" y="194" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#bda3a7">MONTHLY CONTRIBUTION PULSE</text>
+  <text x="1148" y="194" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#ff3b5c">LAST 12 MONTHS</text>
+  <line x1="636" y1="206" x2="1148" y2="206" stroke="#2c1318" stroke-width="1"/>
+  <line x1="636" y1="316" x2="1148" y2="316" stroke="#471c25" stroke-opacity="0.6" stroke-width="1"/>
   {''.join(bars_svg)}
 </svg>
 """
@@ -343,17 +343,17 @@ def build_snake_svg(data: dict) -> str:
     num_weeks = len(weeks)
     num_rows = 7
 
-    # Color scale: Obsidian -> Deep Teal -> Cyan -> Violet -> Magenta
+    # Color scale: Jet Black -> Blood Maroon -> Deep Ruby -> Crimson -> Blazing Scarlet
     def cell_color(count: int) -> tuple[str, bool]:
         if count <= 0:
-            return "#111a2e", False
+            return "#140b0e", False
         if count == 1:
-            return "#0e7490", True
+            return "#7f1d1d", True
         if count == 2:
-            return "#22d3ee", True
+            return "#dc2626", True
         if count <= 4:
-            return "#818cf8", True
-        return "#ec4899", True
+            return "#ff1e42", True
+        return "#ff6b81", True
 
     cells_svg = []
     month_labels = []
@@ -367,7 +367,7 @@ def build_snake_svg(data: dict) -> str:
                 m_name = ""
             if m_name and m_name != last_month and w_idx < num_weeks - 1:
                 month_labels.append(
-                    f'<text x="{grid_x + w_idx * step:.1f}" y="{grid_y - 12}" class="mono" font-size="10.5" fill="#64748b">{m_name}</text>'
+                    f'<text x="{grid_x + w_idx * step:.1f}" y="{grid_y - 12}" class="mono" font-size="10.5" fill="#9f7279">{m_name}</text>'
                 )
                 last_month = m_name
         for r_idx, day in enumerate(days):
@@ -379,13 +379,13 @@ def build_snake_svg(data: dict) -> str:
                 cells_svg.append(
                     f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="4" '
                     f'fill="{col}" filter="url(#cglow)">'
-                    f'<animate attributeName="opacity" values="0.72;1;0.72" dur="{2.2 + ((w_idx + r_idx) % 5) * 0.4:.2f}s" repeatCount="indefinite"/>'
+                    f'<animate attributeName="opacity" values="0.76;1;0.76" dur="{2.2 + ((w_idx + r_idx) % 5) * 0.4:.2f}s" repeatCount="indefinite"/>'
                     f'</rect>'
                 )
             else:
                 cells_svg.append(
                     f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="4" '
-                    f'fill="{col}" stroke="#1e293b" stroke-opacity="0.5" stroke-width="0.7"/>'
+                    f'fill="{col}" stroke="#2b1218" stroke-opacity="0.65" stroke-width="0.7"/>'
                 )
 
     # Smooth serpentine path across the grid for our animated glowing cyber-snake!
@@ -400,18 +400,18 @@ def build_snake_svg(data: dict) -> str:
             pts.append((grid_x + cell / 2, y))
     path_d = f"M {pts[0][0]:.1f} {pts[0][1]:.1f} " + " ".join(f"L {x:.1f} {y:.1f}" for x, y in pts[1:])
 
-    # Multi-segment neon trail snake
+    # Multi-segment neon trail snake: White-hot head -> Scarlet -> Crimson -> Blood Ruby -> Ember
     snake_segments = []
     seg_colors = [
-        ("#f0f9ff", 8.0, 1.0),
-        ("#67e8f9", 7.4, 0.95),
-        ("#22d3ee", 6.8, 0.88),
-        ("#38bdf8", 6.2, 0.78),
-        ("#6366f1", 5.6, 0.68),
-        ("#a855f7", 5.0, 0.56),
-        ("#c084fc", 4.4, 0.44),
-        ("#ec4899", 3.8, 0.32),
-        ("#f472b6", 3.2, 0.22),
+        ("#ffffff", 8.0, 1.0),
+        ("#fda4af", 7.4, 0.96),
+        ("#ff4d6d", 6.8, 0.90),
+        ("#ff1e42", 6.2, 0.82),
+        ("#ef4444", 5.6, 0.72),
+        ("#dc2626", 5.0, 0.60),
+        ("#b91c1c", 4.4, 0.48),
+        ("#991b1b", 3.8, 0.34),
+        ("#7f1d1d", 3.2, 0.22),
     ]
     dur_s = 28.0
     for i, (color, radius, op) in enumerate(seg_colors):
@@ -428,20 +428,20 @@ def build_snake_svg(data: dict) -> str:
         (5, "Fri"),
     ]
     days_svg = "".join(
-        f'<text x="{grid_x - 10}" y="{grid_y + r * step + 12:.1f}" text-anchor="end" class="mono" font-size="10" fill="#64748b">{lbl}</text>'
+        f'<text x="{grid_x - 10}" y="{grid_y + r * step + 12:.1f}" text-anchor="end" class="mono" font-size="10" fill="#9f7279">{lbl}</text>'
         for r, lbl in day_labels
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 246" width="1200" height="246" role="img" aria-label="Animated Contribution Grid &amp; Cyber Snake">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070c1a"/>
-      <stop offset="100%" stop-color="#090f24"/>
+      <stop offset="0%" stop-color="#070406"/>
+      <stop offset="100%" stop-color="#0c0508"/>
     </linearGradient>
     <linearGradient id="border-g" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#ec4899" stop-opacity="0.55"/>
+      <stop offset="0%" stop-color="#ff1e42" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#dc2626" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff1e42" stop-opacity="0.55"/>
     </linearGradient>
     <filter id="cglow" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="2.0" result="b"/>
@@ -460,9 +460,9 @@ def build_snake_svg(data: dict) -> str:
   <rect x="1" y="1" width="1198" height="244" rx="20" fill="url(#bg)" stroke="url(#border-g)" stroke-width="1.3"/>
 
   <!-- Header -->
-  <text x="28" y="34" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#c4b5fd">CONTRIBUTION SNAKE  //  52-WEEK ACTIVITY GRID</text>
-  <rect x="960" y="18" width="212" height="24" rx="12" fill="#172047" stroke="#818cf8" stroke-opacity="0.45"/>
-  <text x="1066" y="34" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#e0e7ff">{total_contribs} CONTRIBUTIONS (1Y)</text>
+  <text x="28" y="34" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#fda4af">CONTRIBUTION SNAKE  //  52-WEEK ACTIVITY GRID</text>
+  <rect x="960" y="18" width="212" height="24" rx="12" fill="#260a10" stroke="#e11d48" stroke-opacity="0.45"/>
+  <text x="1066" y="34" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#fff1f2">{total_contribs} CONTRIBUTIONS (1Y)</text>
 
   <!-- Grid -->
   {''.join(month_labels)}
@@ -470,22 +470,22 @@ def build_snake_svg(data: dict) -> str:
   {''.join(cells_svg)}
 
   <!-- Subtle glowing snake track -->
-  <path d="{path_d}" fill="none" stroke="#22d3ee" stroke-opacity="0.06" stroke-width="1.5"/>
+  <path d="{path_d}" fill="none" stroke="#ff1e42" stroke-opacity="0.06" stroke-width="1.5"/>
 
   <!-- Animated Cyber Snake -->
   {''.join(reversed(snake_segments))}
 
   <!-- Legend -->
   <g transform="translate(972, 222)">
-    <text x="0" y="9" class="mono" font-size="10" fill="#64748b">LESS</text>
-    <rect x="34" y="0" width="12" height="12" rx="3" fill="#111a2e" stroke="#1e293b"/>
-    <rect x="51" y="0" width="12" height="12" rx="3" fill="#0e7490"/>
-    <rect x="68" y="0" width="12" height="12" rx="3" fill="#22d3ee"/>
-    <rect x="85" y="0" width="12" height="12" rx="3" fill="#818cf8"/>
-    <rect x="102" y="0" width="12" height="12" rx="3" fill="#ec4899"/>
-    <text x="122" y="9" class="mono" font-size="10" fill="#64748b">MORE</text>
+    <text x="0" y="9" class="mono" font-size="10" fill="#9f7279">LESS</text>
+    <rect x="34" y="0" width="12" height="12" rx="3" fill="#140b0e" stroke="#2b1218"/>
+    <rect x="51" y="0" width="12" height="12" rx="3" fill="#7f1d1d"/>
+    <rect x="68" y="0" width="12" height="12" rx="3" fill="#dc2626"/>
+    <rect x="85" y="0" width="12" height="12" rx="3" fill="#ff1e42"/>
+    <rect x="102" y="0" width="12" height="12" rx="3" fill="#ff6b81"/>
+    <text x="122" y="9" class="mono" font-size="10" fill="#9f7279">MORE</text>
   </g>
-  <text x="28" y="231" class="mono" font-size="10.5" fill="#64748b">POWERED BY GITHUB GRAPHQL API  •  OBSIDIAN AURORA EDITION</text>
+  <text x="28" y="231" class="mono" font-size="10.5" fill="#9f7279">POWERED BY GITHUB GRAPHQL API  •  OBSIDIAN CRIMSON EDITION</text>
 </svg>
 """
 

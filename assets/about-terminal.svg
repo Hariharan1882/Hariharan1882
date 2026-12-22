@@ -1,34 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 326" width="1200" height="326" role="img" aria-label="About Hari Haran - Interactive Terminal Profile">
   <defs>
     <linearGradient id="term-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090f20"/>
-      <stop offset="100%" stop-color="#060b16"/>
+      <stop offset="0%" stop-color="#0b0507"/>
+      <stop offset="100%" stop-color="#070406"/>
     </linearGradient>
     <linearGradient id="card-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d152a"/>
-      <stop offset="100%" stop-color="#091022"/>
+      <stop offset="0%" stop-color="#14080b"/>
+      <stop offset="100%" stop-color="#0c0508"/>
     </linearGradient>
     <linearGradient id="b-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22d3ee"/>
-      <stop offset="100%" stop-color="#3b82f6"/>
+      <stop offset="0%" stop-color="#ff1e42"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
     </linearGradient>
     <linearGradient id="b-emerald" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10b981"/>
-      <stop offset="100%" stop-color="#22d3ee"/>
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#ff1e42"/>
     </linearGradient>
     <linearGradient id="b-violet" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#ec4899"/>
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#ff1e42"/>
     </linearGradient>
     <linearGradient id="term-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.55"/>
+      <stop offset="0%" stop-color="#ff1e42" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#be123c" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0.55"/>
     </linearGradient>
     <linearGradient id="scan-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ff1e42" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ff1e42" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ff1e42" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="term-clip"><rect x="1" y="1" width="718" height="324" rx="18"/></clipPath>
     <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
@@ -72,23 +72,23 @@
   <g clip-path="url(#term-clip)">
     <rect x="0" y="0" width="720" height="326" fill="url(#term-bg)"/>
     <!-- Title bar -->
-    <rect x="0" y="0" width="720" height="42" fill="#0f172a" fill-opacity="0.9"/>
-    <line x1="0" y1="42" x2="720" y2="42" stroke="#334155" stroke-opacity="0.55" stroke-width="1"/>
+    <rect x="0" y="0" width="720" height="42" fill="#14090c" fill-opacity="0.9"/>
+    <line x1="0" y1="42" x2="720" y2="42" stroke="#471c25" stroke-opacity="0.55" stroke-width="1"/>
     <!-- Traffic lights -->
     <circle cx="24" cy="21" r="6" fill="#fb7185"/>
-    <circle cx="44" cy="21" r="6" fill="#fbbf24"/>
-    <circle cx="64" cy="21" r="6" fill="#34d399"/>
-    <text x="360" y="25.5" text-anchor="middle" class="mono" font-size="12" fill="#94a3b8">hariharan@github: ~/profile.config.json</text>
-    <rect x="642" y="12" width="60" height="18" rx="9" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.45"/>
-    <circle class="dot-p" cx="655" cy="21" r="3" fill="#34d399"/>
-    <text x="664" y="24.5" class="mono" font-size="9.5" font-weight="600" fill="#6ee7b7">LIVE</text>
+    <circle cx="44" cy="21" r="6" fill="#f97316"/>
+    <circle cx="64" cy="21" r="6" fill="#ff4d6d"/>
+    <text x="360" y="25.5" text-anchor="middle" class="mono" font-size="12" fill="#bda3a7">hariharan@github: ~/profile.config.json</text>
+    <rect x="642" y="12" width="60" height="18" rx="9" fill="#ef4444" fill-opacity="0.16" stroke="#ef4444" stroke-opacity="0.45"/>
+    <circle class="dot-p" cx="655" cy="21" r="3" fill="#ff4d6d"/>
+    <text x="664" y="24.5" class="mono" font-size="9.5" font-weight="600" fill="#fda4af">LIVE</text>
 
     <!-- Terminal scanline shimmer -->
     <rect class="scanner" x="0" y="42" width="720" height="48" fill="url(#scan-grad)"/>
 
     <!-- Code line numbers gutter -->
-    <line x1="50" y1="42" x2="50" y2="326" stroke="#1e293b" stroke-width="1"/>
-    <g class="mono" font-size="12" fill="#475569" text-anchor="end">
+    <line x1="50" y1="42" x2="50" y2="326" stroke="#2c1318" stroke-width="1"/>
+    <g class="mono" font-size="12" fill="#6e3842" text-anchor="end">
       <text x="38" y="76">01</text>
       <text x="38" y="102">02</text>
       <text x="38" y="128">03</text>
@@ -103,17 +103,17 @@
 
     <!-- Syntax highlighted profile readout -->
     <g class="mono" font-size="13.5">
-      <text x="68" y="76"><tspan fill="#34d399">$</tspan> <tspan fill="#e2e8f0">cat</tspan> <tspan fill="#67e8f9">profile.config.json</tspan></text>
-      <text x="68" y="102" fill="#94a3b8">{</text>
-      <text x="90" y="128"><tspan fill="#7dd3fc">"name"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#a7f3d0">"Hari Haran"</tspan><tspan fill="#94a3b8">,</tspan></text>
-      <text x="90" y="154"><tspan fill="#7dd3fc">"username"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#c4b5fd">"@Hariharan1882"</tspan><tspan fill="#94a3b8">,</tspan></text>
-      <text x="90" y="180"><tspan fill="#7dd3fc">"location"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#fde68a">"India"</tspan><tspan fill="#94a3b8">,</tspan></text>
-      <text x="90" y="206"><tspan fill="#7dd3fc">"role"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#f9a8d4">"Frontend &amp; Full-Stack Developer"</tspan><tspan fill="#94a3b8">,</tspan></text>
-      <text x="90" y="232"><tspan fill="#7dd3fc">"core_stack"</tspan><tspan fill="#94a3b8">: [</tspan><tspan fill="#67e8f9">"React 19"</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#fde68a">"JS"</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#a7f3d0">"REST API"</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#e9d5ff">"CSS3"</tspan><tspan fill="#94a3b8">],</tspan></text>
-      <text x="90" y="258"><tspan fill="#7dd3fc">"exploring"</tspan><tspan fill="#94a3b8">: [</tspan><tspan fill="#f9a8d4">"AI / ML"</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#c4b5fd">"Computer Vision"</tspan><tspan fill="#94a3b8">]</tspan></text>
-      <text x="68" y="284" fill="#94a3b8">}</text>
-      <text x="68" y="308"><tspan fill="#34d399">$</tspan> <tspan fill="#cbd5e1">echo "Building crisp, animated web apps"</tspan></text>
-      <rect class="cursor" x="408" y="295" width="9" height="16" rx="1.5" fill="#22d3ee" filter="url(#glow)"/>
+      <text x="68" y="76"><tspan fill="#ff4d6d">$</tspan> <tspan fill="#e2e8f0">cat</tspan> <tspan fill="#ff3b5c">profile.config.json</tspan></text>
+      <text x="68" y="102" fill="#bda3a7">{</text>
+      <text x="90" y="128"><tspan fill="#ff758f">"name"</tspan><tspan fill="#bda3a7">: </tspan><tspan fill="#fecdd3">"Hari Haran"</tspan><tspan fill="#bda3a7">,</tspan></text>
+      <text x="90" y="154"><tspan fill="#ff758f">"username"</tspan><tspan fill="#bda3a7">: </tspan><tspan fill="#fda4af">"@Hariharan1882"</tspan><tspan fill="#bda3a7">,</tspan></text>
+      <text x="90" y="180"><tspan fill="#ff758f">"location"</tspan><tspan fill="#bda3a7">: </tspan><tspan fill="#fecaca">"India"</tspan><tspan fill="#bda3a7">,</tspan></text>
+      <text x="90" y="206"><tspan fill="#ff758f">"role"</tspan><tspan fill="#bda3a7">: </tspan><tspan fill="#fda4af">"Frontend &amp; Full-Stack Developer"</tspan><tspan fill="#bda3a7">,</tspan></text>
+      <text x="90" y="232"><tspan fill="#ff758f">"core_stack"</tspan><tspan fill="#bda3a7">: [</tspan><tspan fill="#ff3b5c">"React 19"</tspan><tspan fill="#bda3a7">, </tspan><tspan fill="#fecaca">"JS"</tspan><tspan fill="#bda3a7">, </tspan><tspan fill="#fecdd3">"REST API"</tspan><tspan fill="#bda3a7">, </tspan><tspan fill="#ffe4e6">"CSS3"</tspan><tspan fill="#bda3a7">],</tspan></text>
+      <text x="90" y="258"><tspan fill="#ff758f">"exploring"</tspan><tspan fill="#bda3a7">: [</tspan><tspan fill="#fda4af">"AI / ML"</tspan><tspan fill="#bda3a7">, </tspan><tspan fill="#fda4af">"Computer Vision"</tspan><tspan fill="#bda3a7">]</tspan></text>
+      <text x="68" y="284" fill="#bda3a7">}</text>
+      <text x="68" y="308"><tspan fill="#ff4d6d">$</tspan> <tspan fill="#cbd5e1">echo "Building crisp, animated web apps"</tspan></text>
+      <rect class="cursor" x="408" y="295" width="9" height="16" rx="1.5" fill="#ff1e42" filter="url(#glow)"/>
     </g>
   </g>
   <rect x="1" y="1" width="718" height="324" rx="18" fill="none" stroke="url(#term-border)" stroke-width="1.3"/>
@@ -121,36 +121,36 @@
   <!-- RIGHT: 3 Glowing Core Pillars Bento Cards -->
   <!-- Pillar 1 -->
   <g>
-    <rect x="744" y="1" width="455" height="98" rx="16" fill="url(#card-bg)" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1.2"/>
+    <rect x="744" y="1" width="455" height="98" rx="16" fill="url(#card-bg)" stroke="#ff1e42" stroke-opacity="0.35" stroke-width="1.2"/>
     <rect class="pillar-bar-1" x="768" y="1" width="120" height="3" rx="1.5" fill="url(#b-cyan)" filter="url(#glow)"/>
-    <rect x="766" y="24" width="48" height="48" rx="13" fill="#0ea5e9" fill-opacity="0.14" stroke="#22d3ee" stroke-opacity="0.4"/>
-    <text x="790" y="54" text-anchor="middle" class="mono" font-size="18" font-weight="700" fill="#67e8f9">&lt;/&gt;</text>
-    <text x="832" y="42" class="sans" font-size="17" font-weight="700" fill="#f0f9ff">Modern Frontend Engineering</text>
-    <text x="832" y="64" class="sans" font-size="12.5" fill="#94a3b8">Responsive React 19 apps, React Router v7 flows,</text>
-    <text x="832" y="81" class="sans" font-size="12.5" fill="#94a3b8">and expressive CSS3 interfaces with clean UX.</text>
+    <rect x="766" y="24" width="48" height="48" rx="13" fill="#dc2626" fill-opacity="0.14" stroke="#ff1e42" stroke-opacity="0.4"/>
+    <text x="790" y="54" text-anchor="middle" class="mono" font-size="18" font-weight="700" fill="#ff3b5c">&lt;/&gt;</text>
+    <text x="832" y="42" class="sans" font-size="17" font-weight="700" fill="#ffffff">Modern Frontend Engineering</text>
+    <text x="832" y="64" class="sans" font-size="12.5" fill="#bda3a7">Responsive React 19 apps, React Router v7 flows,</text>
+    <text x="832" y="81" class="sans" font-size="12.5" fill="#bda3a7">and expressive CSS3 interfaces with clean UX.</text>
   </g>
 
   <!-- Pillar 2 -->
   <g>
-    <rect x="744" y="114" width="455" height="98" rx="16" fill="url(#card-bg)" stroke="#10b981" stroke-opacity="0.35" stroke-width="1.2"/>
+    <rect x="744" y="114" width="455" height="98" rx="16" fill="url(#card-bg)" stroke="#ef4444" stroke-opacity="0.35" stroke-width="1.2"/>
     <rect class="pillar-bar-2" x="768" y="114" width="120" height="3" rx="1.5" fill="url(#b-emerald)" filter="url(#glow)"/>
-    <rect x="766" y="137" width="48" height="48" rx="13" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.4"/>
-    <circle cx="782" cy="161" r="4" fill="#34d399"/>
-    <circle cx="798" cy="161" r="4" fill="#22d3ee"/>
-    <line x1="786" y1="161" x2="794" y2="161" stroke="#6ee7b7" stroke-width="1.8"/>
-    <text x="832" y="155" class="sans" font-size="17" font-weight="700" fill="#ecfdf5">Full-Stack API Integration</text>
-    <text x="832" y="177" class="sans" font-size="12.5" fill="#94a3b8">Connecting frontend apps to RESTful services with</text>
-    <text x="832" y="194" class="sans" font-size="12.5" fill="#94a3b8">Axios CRUD operations and modular state handling.</text>
+    <rect x="766" y="137" width="48" height="48" rx="13" fill="#ef4444" fill-opacity="0.14" stroke="#ef4444" stroke-opacity="0.4"/>
+    <circle cx="782" cy="161" r="4" fill="#ff4d6d"/>
+    <circle cx="798" cy="161" r="4" fill="#ff1e42"/>
+    <line x1="786" y1="161" x2="794" y2="161" stroke="#fda4af" stroke-width="1.8"/>
+    <text x="832" y="155" class="sans" font-size="17" font-weight="700" fill="#fff1f2">Full-Stack API Integration</text>
+    <text x="832" y="177" class="sans" font-size="12.5" fill="#bda3a7">Connecting frontend apps to RESTful services with</text>
+    <text x="832" y="194" class="sans" font-size="12.5" fill="#bda3a7">Axios CRUD operations and modular state handling.</text>
   </g>
 
   <!-- Pillar 3 -->
   <g>
-    <rect x="744" y="227" width="455" height="98" rx="16" fill="url(#card-bg)" stroke="#a855f7" stroke-opacity="0.35" stroke-width="1.2"/>
+    <rect x="744" y="227" width="455" height="98" rx="16" fill="url(#card-bg)" stroke="#dc2626" stroke-opacity="0.35" stroke-width="1.2"/>
     <rect class="pillar-bar-3" x="768" y="227" width="120" height="3" rx="1.5" fill="url(#b-violet)" filter="url(#glow)"/>
-    <rect x="766" y="250" width="48" height="48" rx="13" fill="#a855f7" fill-opacity="0.14" stroke="#c084fc" stroke-opacity="0.4"/>
-    <polygon points="790,260 795,270 806,272 798,280 800,290 790,285 780,290 782,280 774,272 785,270" fill="none" stroke="#e879f9" stroke-width="1.8" stroke-linejoin="round"/>
-    <text x="832" y="268" class="sans" font-size="17" font-weight="700" fill="#faf5ff">AI &amp; Computer Vision</text>
-    <text x="832" y="290" class="sans" font-size="12.5" fill="#94a3b8">Actively building intelligent systems including an</text>
-    <text x="832" y="307" class="sans" font-size="12.5" fill="#94a3b8">AI-based food detection &amp; recognition project.</text>
+    <rect x="766" y="250" width="48" height="48" rx="13" fill="#dc2626" fill-opacity="0.14" stroke="#ff4d6d" stroke-opacity="0.4"/>
+    <polygon points="790,260 795,270 806,272 798,280 800,290 790,285 780,290 782,280 774,272 785,270" fill="none" stroke="#ff3b5c" stroke-width="1.8" stroke-linejoin="round"/>
+    <text x="832" y="268" class="sans" font-size="17" font-weight="700" fill="#fff1f2">AI &amp; Computer Vision</text>
+    <text x="832" y="290" class="sans" font-size="12.5" fill="#bda3a7">Actively building intelligent systems including an</text>
+    <text x="832" y="307" class="sans" font-size="12.5" fill="#bda3a7">AI-based food detection &amp; recognition project.</text>
   </g>
 </svg>
