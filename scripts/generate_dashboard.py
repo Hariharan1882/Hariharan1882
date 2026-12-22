@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Generate animated Midnight Sky GitHub dashboard & contribution snake SVGs.
+"""Generate compact, executive GitHub stats strip & contribution snake SVGs.
 
-Uses only the Python standard library so it runs anywhere (including GitHub Actions)
-with zero pip installs required.
+Uses only the Python standard library so it runs inside GitHub Actions with zero installs.
 """
 
 from __future__ import annotations
@@ -11,7 +10,6 @@ import argparse
 import datetime as dt
 import html
 import json
-import math
 import os
 import urllib.request
 from pathlib import Path
@@ -30,20 +28,9 @@ query($login: String!) {
         name
         stargazerCount
         forkCount
-        pushedAt
         isFork
-        defaultBranchRef {
-          target {
-            ... on Commit {
-              history { totalCount }
-            }
-          }
-        }
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-          edges {
-            size
-            node { name color }
-          }
+          edges { size node { name color } }
         }
       }
     }
@@ -51,15 +38,12 @@ query($login: String!) {
       totalCommitContributions
       totalPullRequestContributions
       totalIssueContributions
-      totalRepositoryContributions
-      restrictedContributionsCount
       contributionCalendar {
         totalContributions
         weeks {
           contributionDays {
             date
             contributionCount
-            color
           }
         }
       }
@@ -87,273 +71,147 @@ def fetch_github_data(username: str, token: str) -> dict:
 
 def format_member_since(iso_date: str) -> str:
     try:
-        parsed = dt.datetime.fromisoformat(iso_date.replace("Z", "+00:00"))
-        return parsed.strftime("%b %Y")
+        return dt.datetime.fromisoformat(iso_date.replace("Z", "+00:00")).strftime("%b %Y")
     except Exception:
-        return "2024"
+        return "Jun 2024"
 
 
-def aggregate_languages(repos: list[dict]) -> list[tuple[str, int, str]]:
+def aggregate_languages(repos: list[dict]) -> list[tuple[str, int]]:
     totals: dict[str, int] = {}
-    colors: dict[str, str] = {}
-    fallback_palette = ["#38bdf8", "#0ea5e9", "#38bdf8", "#22c55e", "#10b981"]
     for repo in repos:
         if repo.get("isFork"):
             continue
-        edges = (repo.get("languages") or {}).get("edges") or []
-        for edge in edges:
+        for edge in (repo.get("languages") or {}).get("edges") or []:
             name = edge["node"]["name"]
-            size = int(edge["size"])
-            color = edge["node"].get("color") or fallback_palette[len(colors) % len(fallback_palette)]
-            totals[name] = totals.get(name, 0) + size
-            colors.setdefault(name, color)
-    ranked = sorted(totals.items(), key=lambda x: x[1], reverse=True)
-    return [(name, size, colors[name]) for name, size in ranked]
+            totals[name] = totals.get(name, 0) + int(edge["size"])
+    return sorted(totals.items(), key=lambda x: x[1], reverse=True)
 
 
-def aggregate_monthly(weeks: list[dict]) -> list[tuple[str, int]]:
-    monthly: dict[str, int] = {}
-    month_order: list[str] = []
-    for week in weeks:
-        for day in week.get("contributionDays", []):
-            d = day.get("date", "")
-            if len(d) < 7:
-                continue
-            ym = d[:7]
-            if ym not in monthly:
-                monthly[ym] = 0
-                month_order.append(ym)
-            monthly[ym] += int(day.get("contributionCount", 0))
-    recent = month_order[-12:]
-    out = []
-    for ym in recent:
-        try:
-            label = dt.datetime.strptime(ym, "%Y-%m").strftime("%b")
-        except Exception:
-            label = ym[5:7]
-        out.append((label, monthly[ym]))
-    return out
-
-
-def build_stats_svg(data: dict) -> str:
+def build_stats_strip_svg(data: dict) -> str:
     user = data["data"]["user"]
-    repos_info = user["repositories"]
-    repo_nodes = repos_info.get("nodes", [])
-    public_repos = int(repos_info.get("totalCount", len(repo_nodes)))
+    repo_nodes = user["repositories"].get("nodes", [])
+    public_repos = int(user["repositories"].get("totalCount", len(repo_nodes)))
     stars = sum(int(r.get("stargazerCount", 0)) for r in repo_nodes)
-    forks = sum(int(r.get("forkCount", 0)) for r in repo_nodes)
-    followers = int((user.get("followers") or {}).get("totalCount", 0))
     cc = user["contributionsCollection"]
-    cal = cc["contributionCalendar"]
-    total_contribs = int(cal.get("totalContributions", 0))
+    total_contribs = int(cc["contributionCalendar"].get("totalContributions", 0))
     commits = int(cc.get("totalCommitContributions", 0))
-    prs = int(cc.get("totalPullRequestContributions", 0))
-    issues = int(cc.get("totalIssueContributions", 0))
     member_since = format_member_since(user.get("createdAt", ""))
-    updated_label = dt.datetime.now(dt.timezone.utc).strftime("%b %d, %Y")
 
-    # Languages (top 5)
-    langs = aggregate_languages(repo_nodes)
-    total_bytes = sum(s for _, s, _ in langs) or 1
-    top_langs = langs[:5]
-    lang_palette_override = {
+    langs = aggregate_languages(repo_nodes)[:4]
+    total_bytes = sum(s for _, s in langs) or 1
+    lang_colors = {
         "JavaScript": "#38bdf8",
-        "TypeScript": "#34d399",
-        "CSS": "#0284c7",
-        "HTML": "#e5e7eb",
-        "Python": "#0ea5e9",
-        "Java": "#0369a1",
+        "CSS": "#818cf8",
+        "HTML": "#34d399",
+        "Python": "#2dd4bf",
+        "TypeScript": "#60a5fa",
+        "Java": "#f59e0b",
     }
 
-    # Donut ring segments (r = 46, C = 289.03)
-    radius = 46
-    circumference = 2 * math.pi * radius
-    donut_svg = []
-    offset = 0.0
-    for idx, (name, size, color) in enumerate(top_langs):
-        c = lang_palette_override.get(name, color)
-        frac = size / total_bytes
-        dash = max(frac * circumference - 3, 2)
-        donut_svg.append(
-            f'<circle cx="106" cy="276" r="{radius}" fill="none" stroke="{html.escape(c)}" '
-            f'stroke-width="13" stroke-dasharray="{dash:.2f} {circumference:.2f}" '
-            f'stroke-dashoffset="{-offset:.2f}" stroke-linecap="round" '
-            f'transform="rotate(-90 106 276)" opacity="0.95">'
-            f'<animate attributeName="stroke-opacity" values="0.82;1;0.82" dur="{3.2 + idx * 0.4:.1f}s" repeatCount="indefinite"/>'
-            f'</circle>'
-        )
-        offset += frac * circumference
-
-    lang_bars_svg = []
-    for idx, (name, size, color) in enumerate(top_langs):
-        c = lang_palette_override.get(name, color)
+    # Horizontal stacked language bar (width 1136)
+    bar_x = 32
+    bar_w = 1136
+    cur_x = float(bar_x)
+    segments = []
+    legend = []
+    for idx, (name, size) in enumerate(langs):
         pct = (size / total_bytes) * 100
-        y = 236 + idx * 36
-        bar_max = 265
-        fill_w = max(8.0, (pct / 100.0) * bar_max)
-        lang_bars_svg.append(
-            f'<g transform="translate(205, {y})">'
-            f'<circle cx="6" cy="0" r="4.5" fill="{html.escape(c)}"/>'
-            f'<text x="18" y="4" class="sans" font-size="13.5" font-weight="600" fill="#e2e8f0">{html.escape(name)}</text>'
-            f'<text x="332" y="4" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="{html.escape(c)}">{pct:.1f}%</text>'
-            f'<rect x="18" y="12" width="314" height="6" rx="3" fill="#223452"/>'
-            f'<rect x="18" y="12" width="{fill_w * 314 / bar_max:.1f}" height="6" rx="3" fill="{html.escape(c)}">'
-            f'<animate attributeName="opacity" values="0.85;1;0.85" dur="{2.8 + idx * 0.3:.1f}s" repeatCount="indefinite"/>'
-            f'</rect></g>'
+        seg_w = max(8.0, (size / total_bytes) * bar_w)
+        if idx == len(langs) - 1:
+            seg_w = max(8.0, (bar_x + bar_w) - cur_x)
+        color = lang_colors.get(name, "#64748b")
+        segments.append(
+            f'<rect x="{cur_x:.1f}" y="102" width="{seg_w:.1f}" height="8" rx="0" fill="{color}"/>'
         )
-
-    # Monthly activity bars
-    monthly = aggregate_monthly(cal.get("weeks", []))
-    max_m = max((v for _, v in monthly), default=1) or 1
-    bars_svg = []
-    chart_x = 642
-    chart_y = 316
-    chart_h = 74
-    bar_w = 28
-    gap = 15
-    for idx, (label, val) in enumerate(monthly):
-        x = chart_x + idx * (bar_w + gap)
-        h = max(8.0, (val / max_m) * chart_h) if val > 0 else 6.0
-        fill = "url(#bar-peak)" if val == max_m and val > 0 else ("url(#bar-active)" if val > 0 else "#223452")
-        glow_attr = ' filter="url(#gf)"' if val > 0 else ""
-        bars_svg.append(
-            f'<g>'
-            f'<rect x="{x}" y="{chart_y - h:.1f}" width="{bar_w}" height="{h:.1f}" rx="6" fill="{fill}"{glow_attr}>'
-            f'<animate attributeName="opacity" values="0.84;1;0.84" dur="{2.4 + (idx % 4) * 0.35:.2f}s" repeatCount="indefinite"/>'
-            f'</rect>'
-            + (f'<text x="{x + bar_w/2:.1f}" y="{chart_y - h - 8:.1f}" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#e0f2fe">{val}</text>' if val > 0 else "")
-            + f'<text x="{x + bar_w/2:.1f}" y="{chart_y + 19}" text-anchor="middle" class="mono" font-size="10.5" fill="#7b93b2">{html.escape(label)}</text>'
-            f'</g>'
+        lx = bar_x + idx * 175
+        legend.append(
+            f'<g transform="translate({lx}, 126)">'
+            f'<circle cx="4" cy="-3.5" r="3.5" fill="{color}"/>'
+            f'<text x="14" y="0" class="mono" font-size="11.5" fill="#cbd5e1">{html.escape(name)} '
+            f'<tspan fill="#94a3b8">{pct:.1f}%</tspan></text></g>'
         )
+        cur_x += seg_w
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 384" width="1200" height="384" role="img" aria-label="Live GitHub Analytics Dashboard">
+    updated_label = dt.datetime.now(dt.timezone.utc).strftime("%b %d, %Y")
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 144" width="1200" height="144" role="img" aria-label="GitHub Stats Strip">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d1526"/>
-      <stop offset="50%" stop-color="#142544"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0d1117"/>
     </linearGradient>
-    <linearGradient id="tile" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#182b4d"/>
-      <stop offset="100%" stop-color="#121f3a"/>
-    </linearGradient>
-    <linearGradient id="border-g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.55"/>
-    </linearGradient>
-    <linearGradient id="bar-active" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#0369a1"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-    <linearGradient id="bar-peak" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#34d399"/>
-    </linearGradient>
-    <filter id="gf" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.4" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <clipPath id="bar-clip"><rect x="{bar_x}" y="102" width="{bar_w}" height="8" rx="4"/></clipPath>
   </defs>
   <style>
-    .sans {{ font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }}
+    .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif; }}
     .mono {{ font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; }}
-    @keyframes pulse {{ 0%,100%{{opacity:1;transform:scale(1)}} 50%{{opacity:0.45;transform:scale(1.4)}} }}
-    .lp {{ animation: pulse 2s ease-in-out infinite; transform-origin: 968px 34px; }}
   </style>
 
-  <rect x="1" y="1" width="1198" height="382" rx="20" fill="url(#bg)" stroke="url(#border-g)" stroke-width="1.3"/>
+  <rect x="1" y="1" width="1198" height="142" rx="12" fill="url(#bg)" stroke="#334155" stroke-opacity="0.7" stroke-width="1"/>
 
-  <!-- Header Bar -->
-  <text x="28" y="39" class="mono" font-size="13" font-weight="700" letter-spacing="1.8" fill="#7dd3fc">LIVE GITHUB ANALYTICS DASHBOARD</text>
-  <text x="342" y="39" class="mono" font-size="11.5" fill="#7b93b2">•  UPDATED {html.escape(updated_label.upper())}</text>
-  <rect x="952" y="21" width="220" height="26" rx="13" fill="#113b4a" fill-opacity="0.34" stroke="#22c55e" stroke-opacity="0.5"/>
-  <circle class="lp" cx="968" cy="34" r="3.6" fill="#34d399" filter="url(#gf)"/>
-  <text x="980" y="38" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#bae6fd">AUTO-UPDATED DAILY</text>
+  <!-- 5-column minimal stat row -->
+  <g transform="translate(32, 26)">
+    <text x="0" y="12" class="mono" font-size="10.5" letter-spacing="1.2" fill="#94a3b8">REPOSITORIES</text>
+    <text x="0" y="48" class="sans" font-size="30" font-weight="800" fill="#f8fafc">{public_repos}</text>
+  </g>
+  <line x1="252" y1="28" x2="252" y2="76" stroke="#1e293b"/>
 
-  <!-- KPI Row (4 tiles) -->
-  <g transform="translate(28, 62)">
-    <!-- Tile 1 -->
-    <rect x="0" y="0" width="272" height="84" rx="14" fill="url(#tile)" stroke="#38bdf8" stroke-opacity="0.34"/>
-    <rect x="18" y="0" width="76" height="3" rx="1.5" fill="#38bdf8"/>
-    <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#a8bdd6">PUBLIC REPOS</text>
-    <text x="18" y="64" class="sans" font-size="34" font-weight="800" fill="#ffffff">{public_repos}</text>
-    <text x="254" y="63" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#7dd3fc">★ {stars}  •  ⑂ {forks}</text>
+  <g transform="translate(284, 26)">
+    <text x="0" y="12" class="mono" font-size="10.5" letter-spacing="1.2" fill="#94a3b8">CONTRIBUTIONS (1Y)</text>
+    <text x="0" y="48" class="sans" font-size="30" font-weight="800" fill="#38bdf8">{total_contribs}</text>
+  </g>
+  <line x1="516" y1="28" x2="516" y2="76" stroke="#1e293b"/>
 
-    <!-- Tile 2 -->
-    <g transform="translate(290, 0)">
-      <rect x="0" y="0" width="272" height="84" rx="14" fill="url(#tile)" stroke="#0ea5e9" stroke-opacity="0.34"/>
-      <rect x="18" y="0" width="76" height="3" rx="1.5" fill="#0ea5e9"/>
-      <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#a8bdd6">CONTRIBUTIONS (1Y)</text>
-      <text x="18" y="64" class="sans" font-size="34" font-weight="800" fill="#f8fafc">{total_contribs}</text>
-      <text x="254" y="63" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#e0f2fe">Active Grid</text>
-    </g>
+  <g transform="translate(548, 26)">
+    <text x="0" y="12" class="mono" font-size="10.5" letter-spacing="1.2" fill="#94a3b8">COMMITS (1Y)</text>
+    <text x="0" y="48" class="sans" font-size="30" font-weight="800" fill="#34d399">{commits}</text>
+  </g>
+  <line x1="744" y1="28" x2="744" y2="76" stroke="#1e293b"/>
 
-    <!-- Tile 3 -->
-    <g transform="translate(580, 0)">
-      <rect x="0" y="0" width="272" height="84" rx="14" fill="url(#tile)" stroke="#22c55e" stroke-opacity="0.34"/>
-      <rect x="18" y="0" width="76" height="3" rx="1.5" fill="#22c55e"/>
-      <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#a8bdd6">COMMITS / PRs / ISSUES</text>
-      <text x="18" y="64" class="sans" font-size="34" font-weight="800" fill="#f8fafc">{commits} <tspan font-size="20" fill="#7b93b2">/</tspan> {prs} <tspan font-size="20" fill="#7b93b2">/</tspan> {issues}</text>
-    </g>
+  <g transform="translate(776, 26)">
+    <text x="0" y="12" class="mono" font-size="10.5" letter-spacing="1.2" fill="#94a3b8">STARS EARNED</text>
+    <text x="0" y="48" class="sans" font-size="30" font-weight="800" fill="#f8fafc">{stars}</text>
+  </g>
+  <line x1="966" y1="28" x2="966" y2="76" stroke="#1e293b"/>
 
-    <!-- Tile 4 -->
-    <g transform="translate(870, 0)">
-      <rect x="0" y="0" width="272" height="84" rx="14" fill="url(#tile)" stroke="#34d399" stroke-opacity="0.34"/>
-      <rect x="18" y="0" width="76" height="3" rx="1.5" fill="#34d399"/>
-      <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#a8bdd6">MEMBER SINCE</text>
-      <text x="18" y="64" class="sans" font-size="30" font-weight="800" fill="#f8fafc">{html.escape(member_since)}</text>
-      <text x="254" y="63" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#bae6fd">{followers} followers</text>
-    </g>
+  <g transform="translate(998, 26)">
+    <text x="0" y="12" class="mono" font-size="10.5" letter-spacing="1.2" fill="#94a3b8">MEMBER SINCE</text>
+    <text x="0" y="48" class="sans" font-size="26" font-weight="800" fill="#e2e8f0">{html.escape(member_since)}</text>
   </g>
 
-  <!-- Bottom Left: Language Distribution -->
-  <rect x="28" y="164" width="560" height="196" rx="16" fill="url(#tile)" stroke="#334b6b" stroke-opacity="0.6"/>
-  <text x="50" y="194" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#a8bdd6">LANGUAGE DISTRIBUTION</text>
-  <line x1="50" y1="206" x2="564" y2="206" stroke="#223452" stroke-width="1"/>
-  <circle cx="106" cy="276" r="{radius}" fill="none" stroke="#223452" stroke-width="13"/>
-  {''.join(donut_svg)}
-  <text x="106" y="274" text-anchor="middle" class="sans" font-size="19" font-weight="800" fill="#f8fafc">{len(langs)}</text>
-  <text x="106" y="290" text-anchor="middle" class="mono" font-size="9.5" fill="#a8bdd6">LANGS</text>
-  {''.join(lang_bars_svg)}
+  <!-- Compact stacked language bar -->
+  <rect x="{bar_x}" y="102" width="{bar_w}" height="8" rx="4" fill="#1e293b"/>
+  <g clip-path="url(#bar-clip)">{''.join(segments)}</g>
 
-  <!-- Bottom Right: Monthly Activity Pulse -->
-  <rect x="612" y="164" width="560" height="196" rx="16" fill="url(#tile)" stroke="#334b6b" stroke-opacity="0.6"/>
-  <text x="636" y="194" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#a8bdd6">MONTHLY CONTRIBUTION PULSE</text>
-  <text x="1148" y="194" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#7dd3fc">LAST 12 MONTHS</text>
-  <line x1="636" y1="206" x2="1148" y2="206" stroke="#223452" stroke-width="1"/>
-  <line x1="636" y1="316" x2="1148" y2="316" stroke="#334b6b" stroke-opacity="0.6" stroke-width="1"/>
-  {''.join(bars_svg)}
+  {''.join(legend)}
+  <text x="1168" y="126" text-anchor="end" class="mono" font-size="10" fill="#64748b">UPDATED {html.escape(updated_label.upper())}</text>
 </svg>
 """
 
 
 def build_snake_svg(data: dict) -> str:
-    user = data["data"]["user"]
-    cal = user["contributionsCollection"]["contributionCalendar"]
+    cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
     weeks = cal.get("weeks", [])
-    total_contribs = int(cal.get("totalContributions", 0))
-
-    # Layout constants for 53x7 grid inside 1200x246
-    grid_x = 58
-    grid_y = 66
-    cell = 16.5
-    gap = 4.2
-    step = cell + gap
     num_weeks = len(weeks)
     num_rows = 7
 
-    # Color scale: Jet Black -> Blood Maroon -> Deep Ruby -> Crimson -> Blazing Scarlet
+    grid_x = 42
+    grid_y = 30
+    cell = 16.8
+    gap = 4.5
+    step = cell + gap
+
     def cell_color(count: int) -> tuple[str, bool]:
         if count <= 0:
-            return "#162238", False
+            return "#161b22", False
         if count == 1:
             return "#0c4a6e", True
         if count == 2:
-            return "#0ea5e9", True
+            return "#0284c7", True
         if count <= 4:
             return "#38bdf8", True
-        return "#a5f3fc", True
+        return "#34d399", True
 
     cells_svg = []
     month_labels = []
@@ -367,7 +225,7 @@ def build_snake_svg(data: dict) -> str:
                 m_name = ""
             if m_name and m_name != last_month and w_idx < num_weeks - 1:
                 month_labels.append(
-                    f'<text x="{grid_x + w_idx * step:.1f}" y="{grid_y - 12}" class="mono" font-size="10.5" fill="#7b93b2">{m_name}</text>'
+                    f'<text x="{grid_x + w_idx * step:.1f}" y="18" class="mono" font-size="10" fill="#64748b">{m_name}</text>'
                 )
                 last_month = m_name
         for r_idx, day in enumerate(days):
@@ -375,20 +233,11 @@ def build_snake_svg(data: dict) -> str:
             col, active = cell_color(cnt)
             x = grid_x + w_idx * step
             y = grid_y + r_idx * step
-            if active:
-                cells_svg.append(
-                    f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="4" '
-                    f'fill="{col}" filter="url(#cglow)">'
-                    f'<animate attributeName="opacity" values="0.76;1;0.76" dur="{2.2 + ((w_idx + r_idx) % 5) * 0.4:.2f}s" repeatCount="indefinite"/>'
-                    f'</rect>'
-                )
-            else:
-                cells_svg.append(
-                    f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="4" '
-                    f'fill="{col}" stroke="#1e3250" stroke-opacity="0.65" stroke-width="0.7"/>'
-                )
+            stroke = "" if active else ' stroke="#21262d" stroke-width="0.6"'
+            cells_svg.append(
+                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="3.5" fill="{col}"{stroke}/>'
+            )
 
-    # Smooth serpentine path across the grid for our animated glowing cyber-snake!
     pts = []
     for r_idx in range(num_rows):
         y = grid_y + r_idx * step + cell / 2
@@ -400,92 +249,40 @@ def build_snake_svg(data: dict) -> str:
             pts.append((grid_x + cell / 2, y))
     path_d = f"M {pts[0][0]:.1f} {pts[0][1]:.1f} " + " ".join(f"L {x:.1f} {y:.1f}" for x, y in pts[1:])
 
-    # Multi-segment neon trail snake: White-hot head -> Scarlet -> Crimson -> Blood Ruby -> Ember
-    snake_segments = []
     seg_colors = [
-        ("#ffffff", 8.0, 1.0),
-        ("#bae6fd", 7.4, 0.96),
-        ("#34d399", 6.8, 0.90),
-        ("#38bdf8", 6.2, 0.82),
-        ("#22c55e", 5.6, 0.72),
-        ("#0ea5e9", 5.0, 0.60),
-        ("#0284c7", 4.4, 0.48),
-        ("#0369a1", 3.8, 0.34),
-        ("#0c4a6e", 3.2, 0.22),
+        ("#ffffff", 7.4, 1.0),
+        ("#bae6fd", 6.8, 0.92),
+        ("#38bdf8", 6.2, 0.84),
+        ("#0ea5e9", 5.6, 0.72),
+        ("#34d399", 5.0, 0.56),
+        ("#10b981", 4.2, 0.36),
+        ("#059669", 3.4, 0.20),
     ]
-    dur_s = 28.0
+    snake_segments = []
     for i, (color, radius, op) in enumerate(seg_colors):
-        delay = i * 0.085
         snake_segments.append(
-            f'<circle r="{radius:.1f}" fill="{color}" opacity="{op:.2f}" filter="url(#sglow)">'
-            f'<animateMotion dur="{dur_s:.1f}s" begin="-{delay:.3f}s" repeatCount="indefinite" path="{path_d}"/>'
+            f'<circle r="{radius:.1f}" fill="{color}" opacity="{op:.2f}" filter="url(#sg)">'
+            f'<animateMotion dur="26s" begin="-{i * 0.085:.3f}s" repeatCount="indefinite" path="{path_d}"/>'
             f'</circle>'
         )
 
-    day_labels = [
-        (1, "Mon"),
-        (3, "Wed"),
-        (5, "Fri"),
-    ]
-    days_svg = "".join(
-        f'<text x="{grid_x - 10}" y="{grid_y + r * step + 12:.1f}" text-anchor="end" class="mono" font-size="10" fill="#7b93b2">{lbl}</text>'
-        for r, lbl in day_labels
-    )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 246" width="1200" height="246" role="img" aria-label="Animated Contribution Grid &amp; Cyber Snake">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 190" width="1200" height="190" role="img" aria-label="Animated Contribution Grid">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d1526"/>
-      <stop offset="100%" stop-color="#111c33"/>
-    </linearGradient>
-    <linearGradient id="border-g" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.55"/>
-    </linearGradient>
-    <filter id="cglow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="2.0" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="sglow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="3.2" result="b"/>
+    <filter id="sg" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
   <style>
     .mono {{ font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; }}
-    .sans {{ font-family: 'Segoe UI', 'Inter', -apple-system, sans-serif; }}
   </style>
-
-  <rect x="1" y="1" width="1198" height="244" rx="20" fill="url(#bg)" stroke="url(#border-g)" stroke-width="1.3"/>
-
-  <!-- Header -->
-  <text x="28" y="34" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#bae6fd">CONTRIBUTION SNAKE  //  52-WEEK ACTIVITY GRID</text>
-  <rect x="960" y="18" width="212" height="24" rx="12" fill="#1a3058" stroke="#38bdf8" stroke-opacity="0.45"/>
-  <text x="1066" y="34" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#f8fafc">{total_contribs} CONTRIBUTIONS (1Y)</text>
-
-  <!-- Grid -->
+  <rect x="1" y="1" width="1198" height="188" rx="12" fill="#0d1117" stroke="#334155" stroke-opacity="0.7" stroke-width="1"/>
   {''.join(month_labels)}
-  {days_svg}
+  <text x="32" y="{grid_y + 1*step + 12:.1f}" text-anchor="end" class="mono" font-size="9.5" fill="#64748b">M</text>
+  <text x="32" y="{grid_y + 3*step + 12:.1f}" text-anchor="end" class="mono" font-size="9.5" fill="#64748b">W</text>
+  <text x="32" y="{grid_y + 5*step + 12:.1f}" text-anchor="end" class="mono" font-size="9.5" fill="#64748b">F</text>
   {''.join(cells_svg)}
-
-  <!-- Subtle glowing snake track -->
-  <path d="{path_d}" fill="none" stroke="#38bdf8" stroke-opacity="0.06" stroke-width="1.5"/>
-
-  <!-- Animated Cyber Snake -->
   {''.join(reversed(snake_segments))}
-
-  <!-- Legend -->
-  <g transform="translate(972, 222)">
-    <text x="0" y="9" class="mono" font-size="10" fill="#7b93b2">LESS</text>
-    <rect x="34" y="0" width="12" height="12" rx="3" fill="#162238" stroke="#1e3250"/>
-    <rect x="51" y="0" width="12" height="12" rx="3" fill="#0c4a6e"/>
-    <rect x="68" y="0" width="12" height="12" rx="3" fill="#0ea5e9"/>
-    <rect x="85" y="0" width="12" height="12" rx="3" fill="#38bdf8"/>
-    <rect x="102" y="0" width="12" height="12" rx="3" fill="#a5f3fc"/>
-    <text x="122" y="9" class="mono" font-size="10" fill="#7b93b2">MORE</text>
-  </g>
-  <text x="28" y="231" class="mono" font-size="10.5" fill="#7b93b2">POWERED BY GITHUB GRAPHQL API  •  MIDNIGHT SKY EDITION</text>
 </svg>
 """
 
@@ -507,9 +304,9 @@ def main() -> None:
 
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
-    (outdir / "stats-dashboard.svg").write_text(build_stats_svg(data), encoding="utf-8")
+    (outdir / "stats-strip.svg").write_text(build_stats_strip_svg(data), encoding="utf-8")
     (outdir / "contribution-snake.svg").write_text(build_snake_svg(data), encoding="utf-8")
-    print(f"Generated stats-dashboard.svg and contribution-snake.svg in {outdir}")
+    print(f"Generated stats-strip.svg and contribution-snake.svg in {outdir}")
 
 
 if __name__ == "__main__":

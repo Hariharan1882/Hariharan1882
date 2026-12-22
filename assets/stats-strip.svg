@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 144" width="1200" height="144" role="img" aria-label="GitHub Stats Strip">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <clipPath id="bar-clip"><rect x="32" y="102" width="1136" height="8" rx="4"/></clipPath>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; }
+  </style>
+
+  <rect x="1" y="1" width="1198" height="142" rx="12" fill="url(#bg)" stroke="#334155" stroke-opacity="0.7" stroke-width="1"/>
+
+  <!-- 5-column minimal stat row -->
+  <g transform="translate(32, 26)">
+    <text x="0" y="12" class="mono" font-size="10.5" letter-spacing="1.2" fill="#94a3b8">REPOSITORIES</text>
+    <text x="0" y="48" class="sans" font-size="30" font-weight="800" fill="#f8fafc">4</text>
+  </g>
+  <line x1="252" y1="28" x2="252" y2="76" stroke="#1e293b"/>
+
+  <g transform="translate(284, 26)">
+    <text x="0" y="12" class="mono" font-size="10.5" letter-spacing="1.2" fill="#94a3b8">CONTRIBUTIONS (1Y)</text>
+    <text x="0" y="48" class="sans" font-size="30" font-weight="800" fill="#38bdf8">13</text>
+  </g>
+  <line x1="516" y1="28" x2="516" y2="76" stroke="#1e293b"/>
+
+  <g transform="translate(548, 26)">
+    <text x="0" y="12" class="mono" font-size="10.5" letter-spacing="1.2" fill="#94a3b8">COMMITS (1Y)</text>
+    <text x="0" y="48" class="sans" font-size="30" font-weight="800" fill="#34d399">9</text>
+  </g>
+  <line x1="744" y1="28" x2="744" y2="76" stroke="#1e293b"/>
+
+  <g transform="translate(776, 26)">
+    <text x="0" y="12" class="mono" font-size="10.5" letter-spacing="1.2" fill="#94a3b8">STARS EARNED</text>
+    <text x="0" y="48" class="sans" font-size="30" font-weight="800" fill="#f8fafc">0</text>
+  </g>
+  <line x1="966" y1="28" x2="966" y2="76" stroke="#1e293b"/>
+
+  <g transform="translate(998, 26)">
+    <text x="0" y="12" class="mono" font-size="10.5" letter-spacing="1.2" fill="#94a3b8">MEMBER SINCE</text>
+    <text x="0" y="48" class="sans" font-size="26" font-weight="800" fill="#e2e8f0">Jun 2024</text>
+  </g>
+
+  <!-- Compact stacked language bar -->
+  <rect x="32" y="102" width="1136" height="8" rx="4" fill="#1e293b"/>
+  <g clip-path="url(#bar-clip)"><rect x="32.0" y="102" width="803.1" height="8" rx="0" fill="#38bdf8"/><rect x="835.1" y="102" width="233.5" height="8" rx="0" fill="#818cf8"/><rect x="1068.6" y="102" width="99.4" height="8" rx="0" fill="#34d399"/></g>
+
+  <g transform="translate(32, 126)"><circle cx="4" cy="-3.5" r="3.5" fill="#38bdf8"/><text x="14" y="0" class="mono" font-size="11.5" fill="#cbd5e1">JavaScript <tspan fill="#94a3b8">70.7%</tspan></text></g><g transform="translate(207, 126)"><circle cx="4" cy="-3.5" r="3.5" fill="#818cf8"/><text x="14" y="0" class="mono" font-size="11.5" fill="#cbd5e1">CSS <tspan fill="#94a3b8">20.6%</tspan></text></g><g transform="translate(382, 126)"><circle cx="4" cy="-3.5" r="3.5" fill="#34d399"/><text x="14" y="0" class="mono" font-size="11.5" fill="#cbd5e1">HTML <tspan fill="#94a3b8">8.8%</tspan></text></g>
+  <text x="1168" y="126" text-anchor="end" class="mono" font-size="10" fill="#64748b">UPDATED DEC 22, 2026</text>
+</svg>

@@ -1,8 +1,7 @@
-name: Update Animated GitHub Dashboard
+name: Update GitHub Profile Stats
 
 on:
   schedule:
-    # Runs daily at 00:30 UTC
     - cron: "30 0 * * *"
   workflow_dispatch:
   push:
@@ -16,7 +15,7 @@ permissions:
   contents: write
 
 jobs:
-  update-dashboard:
+  update-stats:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -27,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate live dashboard & snake SVGs
+      - name: Generate compact stats strip & contribution snake
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USERNAME: ${{ github.repository_owner }}
@@ -37,6 +36,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats-dashboard.svg assets/contribution-snake.svg
-          git diff --cached --quiet || git commit -m "chore: refresh live GitHub dashboard & snake SVGs"
+          git add assets/stats-strip.svg assets/contribution-snake.svg
+          git diff --cached --quiet || git commit -m "chore: refresh live GitHub stats & contribution grid"
           git push

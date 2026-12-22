@@ -1,26 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 246" width="1200" height="246" role="img" aria-label="Animated Contribution Grid &amp; Cyber Snake">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 190" width="1200" height="190" role="img" aria-label="Animated Contribution Grid">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d1526"/>
-      <stop offset="100%" stop-color="#111c33"/>
-    </linearGradient>
-    <linearGradient id="border-g" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.55"/>
-    </linearGradient>
-    <filter id="cglow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="2.0" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="sglow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="3.2" result="b"/>
+    <filter id="sg" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
   <style>
     .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; }
-    .sans { font-family: 'Segoe UI', 'Inter', -apple-system, sans-serif; }
   </style>
 
   <rect x="1" y="1" width="1198" height="244" rx="20" fill="url(#bg)" stroke="url(#border-g)" stroke-width="1.3"/>
