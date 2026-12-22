@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 356" width="1200" height="356" role="img" aria-label="Tech Stack Bento Grid">
+  <defs>
+    <linearGradient id="bg-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#080d1d"/>
+    </linearGradient>
+    <linearGradient id="bar-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="bar-emerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="bar-violet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="bar-amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="sheen-g" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="grid-clip"><rect x="0" y="0" width="1200" height="356" rx="18"/></clipPath>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .sans { font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace; }
+    @keyframes sweep {
+      0% { transform: translateX(-280px) skewX(-20deg); }
+      45%, 100% { transform: translateX(1480px) skewX(-20deg); }
+    }
+    @keyframes pulseBar {
+      0%, 100% { opacity: 0.88; }
+      50% { opacity: 1; }
+    }
+    .sheen { animation: sweep 7.5s ease-in-out infinite; }
+    .glow-bar { animation: pulseBar 3s ease-in-out infinite; }
+  </style>
+
+  <!-- Card 1: Frontend Engineering -->
+  <g transform="translate(0, 0)">
+    <rect x="1" y="1" width="586" height="168" rx="18" fill="url(#bg-card)" stroke="#22d3ee" stroke-opacity="0.38" stroke-width="1.2"/>
+    <rect x="28" y="1" width="150" height="3" rx="1.5" fill="url(#bar-cyan)" filter="url(#glow)"/>
+    <text x="28" y="38" class="mono" font-size="11" font-weight="700" letter-spacing="1.6" fill="#67e8f9">01  //  FRONTEND</text>
+    <text x="28" y="65" class="sans" font-size="21" font-weight="800" fill="#f8fafc">UI &amp; Web Interfaces</text>
+    <!-- Pills -->
+    <g transform="translate(28, 84)" class="mono" font-size="12" font-weight="600">
+      <rect x="0" y="0" width="96" height="30" rx="8" fill="#082f49" stroke="#22d3ee" stroke-opacity="0.45"/>
+      <text x="48" y="19.5" text-anchor="middle" fill="#bae6fd">React 19</text>
+      <rect x="106" y="0" width="110" height="30" rx="8" fill="#2e2605" stroke="#facc15" stroke-opacity="0.45"/>
+      <text x="161" y="19.5" text-anchor="middle" fill="#fef08a">JavaScript</text>
+      <rect x="226" y="0" width="76" height="30" rx="8" fill="#2b120c" stroke="#fb923c" stroke-opacity="0.45"/>
+      <text x="264" y="19.5" text-anchor="middle" fill="#fed7aa">HTML5</text>
+      <rect x="312" y="0" width="68" height="30" rx="8" fill="#172047" stroke="#818cf8" stroke-opacity="0.45"/>
+      <text x="346" y="19.5" text-anchor="middle" fill="#c7d2fe">CSS3</text>
+      <rect x="390" y="0" width="110" height="30" rx="8" fill="#24133d" stroke="#c084fc" stroke-opacity="0.45"/>
+      <text x="445" y="19.5" text-anchor="middle" fill="#e9d5ff">Bootstrap 5</text>
+    </g>
+    <!-- Proficiency Bar -->
+    <text x="28" y="142" class="mono" font-size="11" fill="#94a3b8">PRIMARY FOCUS</text>
+    <text x="558" y="142" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#67e8f9">90%</text>
+    <rect x="28" y="149" width="530" height="6" rx="3" fill="#1e293b"/>
+    <rect class="glow-bar" x="28" y="149" width="477" height="6" rx="3" fill="url(#bar-cyan)"/>
+  </g>
+
+  <!-- Card 2: APIs & Architecture -->
+  <g transform="translate(612, 0)">
+    <rect x="1" y="1" width="586" height="168" rx="18" fill="url(#bg-card)" stroke="#10b981" stroke-opacity="0.38" stroke-width="1.2"/>
+    <rect x="28" y="1" width="150" height="3" rx="1.5" fill="url(#bar-emerald)" filter="url(#glow)"/>
+    <text x="28" y="38" class="mono" font-size="11" font-weight="700" letter-spacing="1.6" fill="#6ee7b7">02  //  INTEGRATION</text>
+    <text x="28" y="65" class="sans" font-size="21" font-weight="800" fill="#f8fafc">Routing, Data &amp; REST APIs</text>
+    <g transform="translate(28, 84)" class="mono" font-size="12" font-weight="600">
+      <rect x="0" y="0" width="134" height="30" rx="8" fill="#062c22" stroke="#10b981" stroke-opacity="0.45"/>
+      <text x="67" y="19.5" text-anchor="middle" fill="#a7f3d0">React Router v7</text>
+      <rect x="144" y="0" width="76" height="30" rx="8" fill="#0a2538" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <text x="182" y="19.5" text-anchor="middle" fill="#bae6fd">Axios</text>
+      <rect x="230" y="0" width="102" height="30" rx="8" fill="#062c22" stroke="#34d399" stroke-opacity="0.45"/>
+      <text x="281" y="19.5" text-anchor="middle" fill="#a7f3d0">REST APIs</text>
+      <rect x="342" y="0" width="128" height="30" rx="8" fill="#13223b" stroke="#60a5fa" stroke-opacity="0.45"/>
+      <text x="406" y="19.5" text-anchor="middle" fill="#bfdbfe">CRUD Workflows</text>
+    </g>
+    <text x="28" y="142" class="mono" font-size="11" fill="#94a3b8">FULL-STACK READY</text>
+    <text x="558" y="142" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#6ee7b7">84%</text>
+    <rect x="28" y="149" width="530" height="6" rx="3" fill="#1e293b"/>
+    <rect class="glow-bar" x="28" y="149" width="445" height="6" rx="3" fill="url(#bar-emerald)"/>
+  </g>
+
+  <!-- Card 3: AI & Innovation -->
+  <g transform="translate(0, 187)">
+    <rect x="1" y="1" width="586" height="168" rx="18" fill="url(#bg-card)" stroke="#a855f7" stroke-opacity="0.38" stroke-width="1.2"/>
+    <rect x="28" y="1" width="150" height="3" rx="1.5" fill="url(#bar-violet)" filter="url(#glow)"/>
+    <text x="28" y="38" class="mono" font-size="11" font-weight="700" letter-spacing="1.6" fill="#d8b4fe">03  //  AI &amp; EXPLORATION</text>
+    <text x="28" y="65" class="sans" font-size="21" font-weight="800" fill="#f8fafc">Intelligent Systems</text>
+    <g transform="translate(28, 84)" class="mono" font-size="12" font-weight="600">
+      <rect x="0" y="0" width="150" height="30" rx="8" fill="#271242" stroke="#a855f7" stroke-opacity="0.45"/>
+      <text x="75" y="19.5" text-anchor="middle" fill="#e9d5ff">Computer Vision</text>
+      <rect x="160" y="0" width="136" height="30" rx="8" fill="#35112c" stroke="#ec4899" stroke-opacity="0.45"/>
+      <text x="228" y="19.5" text-anchor="middle" fill="#fbcfe8">Food Detection</text>
+      <rect x="306" y="0" width="108" height="30" rx="8" fill="#1e1640" stroke="#818cf8" stroke-opacity="0.45"/>
+      <text x="360" y="19.5" text-anchor="middle" fill="#c7d2fe">AI Concepts</text>
+    </g>
+    <text x="28" y="142" class="mono" font-size="11" fill="#94a3b8">ACTIVE LEARNING TRACK</text>
+    <text x="558" y="142" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#e879f9">68%</text>
+    <rect x="28" y="149" width="530" height="6" rx="3" fill="#1e293b"/>
+    <rect class="glow-bar" x="28" y="149" width="360" height="6" rx="3" fill="url(#bar-violet)"/>
+  </g>
+
+  <!-- Card 4: Tools & Workflow -->
+  <g transform="translate(612, 187)">
+    <rect x="1" y="1" width="586" height="168" rx="18" fill="url(#bg-card)" stroke="#f59e0b" stroke-opacity="0.38" stroke-width="1.2"/>
+    <rect x="28" y="1" width="150" height="3" rx="1.5" fill="url(#bar-amber)" filter="url(#glow)"/>
+    <text x="28" y="38" class="mono" font-size="11" font-weight="700" letter-spacing="1.6" fill="#fcd34d">04  //  WORKFLOW</text>
+    <text x="28" y="65" class="sans" font-size="21" font-weight="800" fill="#f8fafc">Tooling &amp; Automation</text>
+    <g transform="translate(28, 84)" class="mono" font-size="12" font-weight="600">
+      <rect x="0" y="0" width="66" height="30" rx="8" fill="#33180c" stroke="#f97316" stroke-opacity="0.45"/>
+      <text x="33" y="19.5" text-anchor="middle" fill="#fed7aa">Git</text>
+      <rect x="76" y="0" width="84" height="30" rx="8" fill="#1c2135" stroke="#94a3b8" stroke-opacity="0.45"/>
+      <text x="118" y="19.5" text-anchor="middle" fill="#e2e8f0">GitHub</text>
+      <rect x="170" y="0" width="132" height="30" rx="8" fill="#0d233d" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <text x="236" y="19.5" text-anchor="middle" fill="#bae6fd">GitHub Actions</text>
+      <rect x="312" y="0" width="90" height="30" rx="8" fill="#172038" stroke="#60a5fa" stroke-opacity="0.45"/>
+      <text x="357" y="19.5" text-anchor="middle" fill="#bfdbfe">VS Code</text>
+      <rect x="412" y="0" width="70" height="30" rx="8" fill="#2e131b" stroke="#fb7185" stroke-opacity="0.45"/>
+      <text x="447" y="19.5" text-anchor="middle" fill="#fecdd3">npm</text>
+    </g>
+    <text x="28" y="142" class="mono" font-size="11" fill="#94a3b8">DELIVERY &amp; CRAFT</text>
+    <text x="558" y="142" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#fbbf24">82%</text>
+    <rect x="28" y="149" width="530" height="6" rx="3" fill="#1e293b"/>
+    <rect class="glow-bar" x="28" y="149" width="435" height="6" rx="3" fill="url(#bar-amber)"/>
+  </g>
+
+  <!-- Sweeping subtle diagonal highlight -->
+  <g clip-path="url(#grid-clip)" pointer-events="none">
+    <rect class="sheen" x="0" y="0" width="150" height="356" fill="url(#sheen-g)"/>
+  </g>
+</svg>

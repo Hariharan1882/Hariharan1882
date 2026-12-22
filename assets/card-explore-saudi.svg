@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 585 232" width="585" height="232" role="img" aria-label="Explore Saudi Project Card">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#081a24"/>
+      <stop offset="55%" stop-color="#0a1628"/>
+      <stop offset="100%" stop-color="#07101f"/>
+    </linearGradient>
+    <radialGradient id="glow-orb" cx="84%" cy="28%" r="42%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <filter id="gf" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="cc"><rect x="1" y="1" width="583" height="230" rx="18"/></clipPath>
+  </defs>
+  <style>
+    .sans { font-family: 'Segoe UI', 'Inter', -apple-system, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; }
+    @keyframes dash { 0%{stroke-dashoffset:200} 100%{stroke-dashoffset:0} }
+    @keyframes pin { 0%,100%{transform:scale(1);opacity:0.9} 50%{transform:scale(1.65);opacity:0.25} }
+    @keyframes sheen { 0%{transform:translateX(-180px) skewX(-20deg)} 35%,100%{transform:translateX(760px) skewX(-20deg)} }
+    .route { animation: dash 5s linear infinite; }
+    .pin-ring { animation: pin 2.4s ease-in-out infinite; transform-origin: 536px 56px; }
+    .sh { animation: sheen 7s ease-in-out infinite; }
+  </style>
+  <g clip-path="url(#cc)">
+    <rect x="0" y="0" width="585" height="232" fill="url(#bg)"/>
+    <rect x="0" y="0" width="585" height="232" fill="url(#glow-orb)"/>
+    <rect class="sh" x="0" y="0" width="90" height="232" fill="#22d3ee" fill-opacity="0.06"/>
+
+    <!-- Top accent bar -->
+    <rect x="28" y="1" width="140" height="3" rx="1.5" fill="url(#accent)" filter="url(#gf)"/>
+
+    <!-- Animated Travel Route Graphic -->
+    <g>
+      <path id="flightPath" d="M402 88 Q465 24 536 56" fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1.6" stroke-dasharray="5 5"/>
+      <path class="route" d="M402 88 Q465 24 536 56" fill="none" stroke="url(#accent)" stroke-width="2" stroke-dasharray="30 170" stroke-linecap="round"/>
+      <circle cx="402" cy="88" r="3.5" fill="#fbbf24"/>
+      <circle class="pin-ring" cx="536" cy="56" r="8" fill="none" stroke="#22d3ee" stroke-width="1.4"/>
+      <circle cx="536" cy="56" r="4" fill="#67e8f9" filter="url(#gf)"/>
+      <circle r="3.5" fill="#fef08a" filter="url(#gf)">
+        <animateMotion dur="4s" repeatCount="indefinite" path="M402 88 Q465 24 536 56"/>
+      </circle>
+    </g>
+
+    <!-- Badge -->
+    <rect x="28" y="26" width="128" height="24" rx="12" fill="#0e7490" fill-opacity="0.28" stroke="#22d3ee" stroke-opacity="0.5"/>
+    <text x="92" y="42" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" letter-spacing="1" fill="#a5f3fc">TRAVEL WEB APP</text>
+
+    <!-- Title & description -->
+    <text x="28" y="88" class="sans" font-size="26" font-weight="800" fill="#f8fafc">Explore Saudi</text>
+    <text x="28" y="116" class="sans" font-size="13.5" fill="#cbd5e1">Interactive destination showcase &amp; booking app built</text>
+    <text x="28" y="135" class="sans" font-size="13.5" fill="#cbd5e1">with React 19, dynamic routing &amp; modern card layouts.</text>
+
+    <!-- Stack pills -->
+    <g transform="translate(28, 154)" class="mono" font-size="11" font-weight="600">
+      <rect x="0" y="0" width="76" height="24" rx="6" fill="#082f49" stroke="#22d3ee" stroke-opacity="0.4"/>
+      <text x="38" y="15.5" text-anchor="middle" fill="#bae6fd">React 19</text>
+      <rect x="84" y="0" width="84" height="24" rx="6" fill="#172047" stroke="#818cf8" stroke-opacity="0.4"/>
+      <text x="126" y="15.5" text-anchor="middle" fill="#c7d2fe">Router v7</text>
+      <rect x="176" y="0" width="96" height="24" rx="6" fill="#2b2109" stroke="#fbbf24" stroke-opacity="0.4"/>
+      <text x="224" y="15.5" text-anchor="middle" fill="#fde68a">React Icons</text>
+      <rect x="280" y="0" width="56" height="24" rx="6" fill="#172047" stroke="#60a5fa" stroke-opacity="0.4"/>
+      <text x="308" y="15.5" text-anchor="middle" fill="#bfdbfe">CSS3</text>
+    </g>
+
+    <!-- Footer bar -->
+    <line x1="28" y1="194" x2="557" y2="194" stroke="#334155" stroke-opacity="0.5"/>
+    <circle cx="34" cy="212" r="4" fill="#facc15"/>
+    <text x="46" y="216" class="mono" font-size="11.5" fill="#94a3b8">JavaScript  •  explore-saudi</text>
+    <text x="557" y="216" text-anchor="end" class="sans" font-size="12.5" font-weight="700" fill="#67e8f9">View Repository →</text>
+  </g>
+  <rect x="1" y="1" width="583" height="230" rx="18" fill="none" stroke="url(#accent)" stroke-opacity="0.42" stroke-width="1.3"/>
+</svg>
